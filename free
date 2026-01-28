@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Claiming Nitro...</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      background: #0b0f19;
+      color: white;
+      font-family: Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .box {
+      background: #111827;
+      padding: 40px;
+      border-radius: 14px;
+      max-width: 400px;
+      width: 90%;
+      box-shadow: 0 0 40px rgba(99,102,241,0.35);
+    }
+
+    h1 {
+      color: #6366f1;
+      margin-bottom: 15px;
+    }
+
+    .bar {
+      background: #1f2933;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 20px;
+    }
+
+    .fill {
+      height: 14px;
+      width: 0%;
+      background: #6366f1;
+      animation: load 3s forwards;
+    }
+
+    @keyframes load {
+      to { width: 100%; }
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* Screen shake */
+    .shake {
+      animation: shake 0.5s;
+    }
+
+    @keyframes shake {
+      0% { transform: translate(0); }
+      20% { transform: translate(-10px, 8px); }
+      40% { transform: translate(10px, -8px); }
+      60% { transform: translate(-8px, -10px); }
+      80% { transform: translate(8px, 10px); }
+      100% { transform: translate(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div class="box" id="loading">
+    <h1>Claiming Nitro…</h1>
+    <p>Verifying reward…</p>
+    <div class="bar">
+      <div class="fill"></div>
+    </div>
+  </div>
+
+  <!-- Reveal Screen -->
+  <div class="box hidden" id="reveal">
+    <h1>💀 YOU JUST GOT<br>FREE NITRO GRABBED</h1>
+  </div>
+
+  <!-- Loud success sound -->
+  <audio id="successSound" preload="auto">
+    <source src="https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.ogg" type="audio/ogg">
+    <source src="https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // Small vibration during loading
+    if ("vibrate" in navigator) {
+      setTimeout(() => navigator.vibrate(80), 1000);
+      setTimeout(() => navigator.vibrate(80), 2000);
+    }
+
+    setTimeout(() => {
+      // Switch screens
+      document.getElementById("loading").classList.add("hidden");
+      const reveal = document.getElementById("reveal");
+      reveal.classList.remove("hidden");
+
+      // Screen shake
+      document.body.classList.add("shake");
+      setTimeout(() => document.body.classList.remove("shake"), 500);
+
+      // Vibration on reveal
+      if ("vibrate" in navigator) {
+        navigator.vibrate([250, 120, 250]);
+      }
+
+      // Play loud success sound
+      const sound = document.getElementById("successSound");
+      sound.volume = 1.0;
+      sound.play().catch(() => {});
+
+      document.title = "💀";
+
+      // Auto-redirect after 3 seconds
+      setTimeout(() => {
+        window.location.href = "https://www.youtube.com";
+      }, 3000);
+
+    }, 3200);
+  </script>
+
+</body>
+</html>
